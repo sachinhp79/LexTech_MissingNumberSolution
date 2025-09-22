@@ -18,7 +18,7 @@ namespace MissingNumberSolution.Client
     /// that initializes and starts the client-side application.
     /// Replaces the prior `StartApp` identifier.
     /// </summary>
-    internal class AppRunner(IDataParser<string> dataParser, ILoggerService loggerService, IFindMissingNumberInteractor<int[], int> findMissingNumberInteractor)
+    public class AppRunner(IDataParser<string> dataParser, ILoggerService loggerService, IFindMissingNumberInteractor<int[], int> findMissingNumberInteractor)
     {
         private readonly IDataParser<string> _dataParser = dataParser;
         private readonly ILoggerService _loggerService = loggerService;
@@ -27,7 +27,7 @@ namespace MissingNumberSolution.Client
         /// <summary>
         /// Starts the client application. Place initialization and startup logic here.
         /// </summary>
-        internal async Task Run()
+        public async Task Run()
         {
             Console.WriteLine("Find the Missing Number from sequence of numbers (numbers from 0..n with one missing)");
             Console.WriteLine("Enter comma-separated numbers (e.g. 0,1,2,4,5):");

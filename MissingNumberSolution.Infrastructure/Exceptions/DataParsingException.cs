@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MissingNumberSolution.Infrastructure.Exceptions
+﻿namespace MissingNumberSolution.Infrastructure.Exceptions
 {
     /// <summary>
     /// Represents errors that occur during data parsing in the infrastructure layer.
@@ -20,7 +14,7 @@ namespace MissingNumberSolution.Infrastructure.Exceptions
         /// <summary>
         /// Optionally, you can provide additional context, such as the source or line number.
         /// </summary>
-        public string SourceFile { get; set; }
+        public string? SourceFile { get; set; }
         public int? LineNumber { get; set; }
     }
 }
