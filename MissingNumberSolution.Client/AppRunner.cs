@@ -2,6 +2,7 @@
 using MissingNumberSolution.Application.Interfaces;
 using MissingNumberSolution.Domain.Enums;
 using MissingNumberSolution.Domain.Exceptions;
+using MissingNumberSolution.Infrastructure.Exceptions;
 
 namespace MissingNumberSolution.Client
 {
@@ -69,6 +70,11 @@ namespace MissingNumberSolution.Client
             catch (RequestValidationException ex)
             {
                 await _loggerService.LogInformation($"Request data Validation Error: {ex.Message}", LogLevel.ERROR);
+                return;
+            }
+            catch (DataParsingException ex)
+            {
+                await _loggerService.LogInformation($"Data Parsing Error: {ex.Message}", LogLevel.ERROR);
                 return;
             }
             catch (Exception ex)
